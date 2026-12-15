@@ -72,6 +72,8 @@
       features = {
         desktop = {
           wayland = {
+            base = ./modules/nixos/features/desktop/wayland.nix;
+
             wm = {
               sway = ./modules/nixos/features/desktop/wayland/wm/sway.nix;
             };
