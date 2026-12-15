@@ -25,7 +25,6 @@ in
       # Core utilities
       bc               # Arbitrary precision calculator language
       which            # Locate command executable in PATH
-      less             # Terminal pager for viewing file contents
       man              # Manual page viewer and documentation system
       watch            # Execute a program periodically and display output
       parallel         # GNU parallel for parallel execution of jobs
@@ -49,6 +48,7 @@ in
       hyperfine        # Command-line benchmarking tool
     ] ++ lib.optionals cfg.modernAlternatives [
       fd               # Fast and user-friendly alternative to find
+      eza              # Modern, maintained replacement for ls
       bat              # Cat clone with syntax highlighting
       duf              # Disk usage utility with better formatting
       ncdu             # Interactive disk usage analyzer
