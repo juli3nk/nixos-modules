@@ -1,11 +1,14 @@
 { config, lib, pkgs, ... }:
 
+let
+  cfg = config.myModules.nixos.features.desktop.wayland;
+in
 {
-  options.desktop.wayland = {
+  options.myModules.nixos.features.desktop.wayland = {
     enable = lib.mkEnableOption "common Wayland desktop environment settings";
   };
 
-  config = lib.mkIf config.desktop.wayland.enable {
+  config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
       wayland
       xwayland

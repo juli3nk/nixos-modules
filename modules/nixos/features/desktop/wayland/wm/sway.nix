@@ -1,8 +1,10 @@
 { config, lib, pkgs, ... }:
 
 {
+  imports = [ ../../wayland.nix ];
+
   # Common Wayland environment variables and packages
-  desktop.wayland.enable = lib.mkDefault true;
+  myModules.nixos.features.desktop.wayland.enable = lib.mkDefault true;
 
   programs.sway = {
     enable = true;
