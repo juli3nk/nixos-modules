@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.myModules.nixos.features.virtualisation.docker;
@@ -9,6 +9,12 @@ in
 {
   options.myModules.nixos.features.virtualisation.docker = {
     enable = lib.mkEnableOption "Enable Docker";
+
+    enableSbx = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Install docker-sbx (Docker Sandboxes CLI)";
+    };
 
     users = lib.mkOption {
       type = lib.types.listOf lib.types.str;
@@ -59,6 +65,11 @@ in
           ${username}.extraGroups = [ "docker" ];
         }) cfg.users
       );
+    })
+
+    # Docker Sandboxes CLI
+    (lib.mkIf cfg.enableSbx {
+      environment.systemPackages = [ pkgs.docker-sbx ];
     })
   ]);
 }
