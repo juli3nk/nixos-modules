@@ -15,9 +15,6 @@
     ../features/packages
   ];
 
-  # To keep logs after reboot and detect anomalies
-  services.journald.extraConfig = "Storage=persistent";
-
   # Prevents sensitive temporary files from being written to disk
   boot.tmp.useTmpfs = true;
 

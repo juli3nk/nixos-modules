@@ -9,7 +9,6 @@
     firefox = {
       enable = true;
       package = pkgs.firefox;
-      enableGnomeExtensions = false;
       policies = {
         DisableTelemetry = true;
         DisableFirefoxStudies = true;

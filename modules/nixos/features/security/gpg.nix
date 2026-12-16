@@ -4,11 +4,11 @@
 let
   cfg = config.myModules.nixos.features.security.gpg;
 
-  pinentryPkg = 
+  pinentryPkg =
     if cfg.pinentryFlavor == "gnome3" then pkgs.pinentry-gnome3
     else if cfg.pinentryFlavor == "qt" then pkgs.pinentry-qt
     else if cfg.pinentryFlavor == "curses" then pkgs.pinentry-curses
-    else pkgs.pinentry-gtk2;
+    else pkgs.pinentry-gnome3;
 in
 {
   options.myModules.nixos.features.security.gpg = {
@@ -18,8 +18,8 @@ in
       default = true;
     };
     pinentryFlavor = lib.mkOption {
-      type = lib.types.enum [ "gtk2" "gnome3" "qt" "curses" ];
-      default = "gtk2";
+      type = lib.types.enum [ "gnome3" "qt" "curses" ];
+      default = "gnome3";
     };
     enableSmartCard = lib.mkOption {
       type = lib.types.bool;

@@ -72,8 +72,9 @@ in
     # Clean /tmp on boot
     boot.tmp.cleanOnBoot = cfg.cleanTmpOnBoot;
 
-    services.journald.extraConfig = ''
-      SystemMaxUse=1G
-    '';
+    services.journald.settings.Journal = {
+      SystemMaxUse = "1G";
+      Storage = "persistent";  # To keep logs after reboot and detect anomalies
+    };
   };
 }

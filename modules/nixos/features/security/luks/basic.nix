@@ -24,12 +24,6 @@ in
             description = "Enable TRIM support for SSD (security tradeoff)";
           };
 
-          preLVM = lib.mkOption {
-            type = lib.types.bool;
-            default = true;
-            description = "Open device before LVM scan";
-          };
-
           keyFile = lib.mkOption {
             type = lib.types.nullOr lib.types.path;
             default = null;
@@ -67,9 +61,6 @@ in
 
       # SSD optimization
       allowDiscards = deviceCfg.allowDiscards;
-
-      # Boot options
-      preLVM = deviceCfg.preLVM;
 
       # Performance
       bypassWorkqueues = true;  # Improve performance on modern CPUs

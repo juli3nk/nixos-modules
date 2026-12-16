@@ -32,7 +32,6 @@ in
     ];
 
     boot.bootspec = {
-      enable = true;
       enableValidation = cfg.enforceInBootloader;
     };
 
