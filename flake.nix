@@ -165,9 +165,12 @@
       };
 
       services = {
+        adguardhome = ./modules/nixos/services/adguardhome;
+
         prometheus = {
           nodeExporter = ./modules/nixos/services/prometheus/node-exporter.nix;
         };
+
         openssh = {
           client = ./modules/nixos/services/openssh/client.nix;
           server = ./modules/nixos/services/openssh/server.nix;
